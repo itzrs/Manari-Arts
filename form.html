@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Arte - Manari</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header-art-creative">
+    <div class="header-container">
+        <div class="logo">
+            <span class="icon">🎨</span>
+            <span class="text style='font-family: sans-serif; font-weight: bold;">Manari</span> 
+        </div>
+        <a href="Index.html" style='margin-left: auto;' class="btn-submeter">← Voltar ao Catálogo</a>
+    </div>
+    <div class="header-wave">
+        <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z" class="shape-fill"></path>
+        </svg>
+    </div>
+</header>
+
+<main class="form-page">
+    <div class="card-formulario">
+        <h2>Submeter Nova Arte</h2>
+        <form id="meuFormulario">
+            <label for="titulo">Título da arte</label>
+            <input type="text" id="titulo" placeholder="Ex: Noite Estrelada" required>
+
+            <label for="imagem">URL da Imagem</label>
+            <input type="url" id="imagem" placeholder="https://i.pinimg.com/..." required>
+
+            <label for="descricao">Descrição da Obra</label>
+            <textarea id="descricao" rows="3" placeholder="Conte um pouco sobre o desenho"></textarea>
+
+            <label for="materiais">Materiais Utilizados</label>
+            <input type="text" id="materiais" placeholder="Ex: Lápis de cor, aquarela">
+            <label for="categoria">Categoria da Arte</label>
+            <select id="categoria" required style="padding: 12px; border: 1px solid #dcdde1; border-radius: 8px; font-family: 'Poppins', sans-serif;">
+                <option value="pintado"> Desenho Pintado</option>
+                <option value="rascunhado"> Desenho Rascunhado</option>
+            </select>
+
+            <button type="submit" class="btn-enviar">Publicar Arte</button>
+        </form>
+    </div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

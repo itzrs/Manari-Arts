@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MANARI ARTS</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header-art-creative">
+    <div class="header-container" style="display: flex; align-items: center; flex-wrap: wrap; gap: 15px; width: 100%;">
+        <div class="logo">
+            <span class="icon">🎨</span>
+            <span class="text style='font-family: sans-serif; font-weight: bold;">Manari</span> 
+        </div>
+
+
+        <a href="form.html" style="margin-left: auto; text-decoration: none; background: #faca72; color: #2f3640; padding: 10px 18px; border-radius: 8px; font-family: sans-serif; font-weight: bold;">
+            Submeta o seu desenho!
+        </a>
+
+
+        <div class="filtros-categoria" style="width: 100%; display: flex; justify-content: center; gap: 12px; margin-top: 10px; position: relative; z-index: 20;">
+            <button onclick="filtrarDesenhos('todos')" style="padding: 8px 18px; border: none; border-radius: 20px; background: #faca72; color: #2f3640; font-weight: bold; cursor: pointer;">Todos os desenhos</button>
+            <button onclick="filtrarDesenhos('pintado')" style="padding: 8px 18px; border: none; border-radius: 20px; background: #faca72; color: #2f3640; font-weight: bold; cursor: pointer;"> Desenhos pintados</button>
+            <button onclick="filtrarDesenhos('rascunhado')" style="padding: 8px 18px; border: none; border-radius: 20px; background: #faca72; color: #2f3640; font-weight: bold; cursor: pointer;"> Desenhos rascunhados</button>
+        </div>
+
+    </div>
+
+
+    <div class="header-wave">
+        <svg data-name="Layer 1" xmlns="http://w3.org" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z" class="shape-fill"></path>
+        </svg>
+    </div>
+</header>
+
+<main class="catalogo">
+    
+</main>
+
+
+<div id="modalArte" class="modal-fundo" onclick="fecharModalFora(event)">
+    <div class="modal-caixa">
+        <button class="modal-fechar" onclick="fecharModal()">✕</button>
+        
+        <div class="modal-imagem">
+            <img id="modalImg" src="" alt="Desenho ampliado">
+        </div>
+        
+        <div class="modal-detalhes">
+            <span id="modalCategoria" class="modal-tag">Pintado</span>
+            <h2 id="modalTitulo">Título do Desenho</h2>
+            <p id="modalDescricao">Descrição detalhada da obra...</p>
+            
+            <div class="modal-info-extra">
+                <strong> Materiais Utilizados:</strong>
+                <span id="modalMateriais">Lápis de cor</span>
+            </div>
+
+            <button id="btnCurtir" class="modal-btn-curtir" onclick="alternarCurtida()">
+                 Curtir (<span id="contadorCurtidas">0</span>)
+            </button>
+            
+            <p id="mensagemCurtida" style="display: none; color: #ad2f2f; font-size: 13px; font-weight: bold; margin: 0;">
+                ✮⋆˙ Você curtiu esta obra!
+            </p>
+        </div>
+    </div>
+</div>
+
+  
+</main>`
+
+<script>
+    let arteAtualId = null;
+
+    fetch('/api/lista', { cache: 'no-store' })
+        .then(res => res.json())
+        .then(desenhos => {
+            const catalogo = document.querySelector('.catalogo');
+            
+            if (Array.isArray(desenhos)) {
+                desenhos.forEach((arte, index) => {
+                    if (!arte.imagem) return;
+
+                    const cat = (arte.categoria || 'pintado').toLowerCase().trim();
+                    const idUnico = arte.idDesenho || `arte_${index}`;
+
+                    const card = document.createElement('article');
+                    card.className = 'produto';
+                    card.dataset.categoria = cat;
+                    
+                    card.innerHTML = `
+                        <div class="moldura-quadro">
+                            <img src="${arte.imagem}" alt="${arte.titulo || 'Arte'}">
+                        </div>
+                        <div class="info">
+                            <h3>${arte.titulo || 'Sem título'}</h3>
+                            ${arte.descricao ? `<h4>${arte.descricao}</h4>` : ''}
+                        </div>
+                    `;
+
+                    card.addEventListener('click', () => {
+                        abrirModal({
+                            id: idUnico,
+                            imagem: arte.imagem,
+                            titulo: arte.titulo || 'Sem título',
+                            descricao: arte.descricao || 'Nenhuma descrição informada.',
+                            materiais: arte.MaterialUsado || 'Não informado',
+                            categoria: cat === 'rascunhado' ? 'Rascunhado' : 'Pintado'
+                        });
+                    });
+                    
+                    catalogo.appendChild(card);
+                });
+            }
+        })
+        .catch(err => console.error('Erro ao carregar artes do banco:', err));
+
+
+    function abrirModal(dados) {
+        arteAtualId = dados.id;
+
+        document.getElementById('modalImg').src = dados.imagem;
+        document.getElementById('modalTitulo').innerText = dados.titulo;
+        document.getElementById('modalDescricao').innerText = dados.descricao;
+        document.getElementById('modalMateriais').innerText = dados.materiais;
+        document.getElementById('modalCategoria').innerText = dados.categoria;
+
+        atualizarVisualCurtida();
+        document.getElementById('modalArte').style.display = 'flex';
+    }
+
+
+    function alternarCurtida() {
+        if (!arteAtualId) return;
+
+  
+        let curtidas = JSON.parse(localStorage.getItem('curtidasManari')) || {};
+
+        if (curtidas[arteAtualId]) {
+            delete curtidas[arteAtualId]; 
+        } else {
+            curtidas[arteAtualId] = true;
+        }
+
+        localStorage.setItem('curtidasManari', JSON.stringify(curtidas));
+        atualizarVisualCurtida();
+    }
+
+
+    function atualizarVisualCurtida() {
+        const curtidas = JSON.parse(localStorage.getItem('curtidasManari')) || {};
+        const jaCurtiu = Boolean(curtidas[arteAtualId]);
+
+        const btn = document.getElementById('btnCurtir');
+        const msg = document.getElementById('mensagemCurtida');
+
+        if (jaCurtiu) {
+            btn.classList.add('curtido');
+            btn.innerHTML = ' Curtido (1)';
+            msg.style.display = 'block';
+        } else {
+            btn.classList.remove('curtido');
+            btn.innerHTML = ' Curtir (0)';
+            msg.style.display = 'none';
+        }
+    }
+
+    function fecharModal() {
+        document.getElementById('modalArte').style.display = 'none';
+    }
+
+    function fecharModalFora(evento) {
+        if (evento.target.id === 'modalArte') {
+            fecharModal();
+        }
+    }
+
+
+    function filtrarDesenhos(categoriaEscolhida) {
+        const todosCards = document.querySelectorAll('.catalogo .produto');
+
+        todosCards.forEach(card => {
+            const categoriaDoCard = (card.dataset.categoria || 'pintado').toLowerCase().trim();
+
+            if (categoriaEscolhida === 'todos' || categoriaDoCard === categoriaEscolhida) {
+                card.style.display = '';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+    const tipoUsuario = localStorage.getItem('tipoUsuario');
+
+    const botaoAdicionar = document.getElementById('btnAdicionarArte');
+
+</script>
+
+</body>
+</html>
