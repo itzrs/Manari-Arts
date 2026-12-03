@@ -6,7 +6,7 @@
     <title>Cadastrar Arte - Manari</title>
     <link rel="stylesheet" href="style.css">
     <script>
-        // Bloqueia acesso se não for artista cadastrado
+       
         if (localStorage.getItem('tipoUsuario') !== 'artista') {
             alert('Apenas artistas cadastrados podem publicar desenhos!');
             window.location.href = 'index.html';
