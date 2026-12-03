@@ -17,7 +17,7 @@
         </div>
 
 
-        <a href="form.html" style="margin-left: auto; text-decoration: none; background: #faca72; color: #2f3640; padding: 10px 18px; border-radius: 8px; font-family: sans-serif; font-weight: bold;">
+        <a href="form.html" id="submeterDesenho" style="display: none; margin-left: auto; text-decoration: none; background: #faca72; color: #2f3640; padding: 10px 18px; border-radius: 8px; font-family: sans-serif; font-weight: bold;">
             Submeta o seu desenho!
         </a>
 
@@ -139,7 +139,6 @@
     function alternarCurtida() {
         if (!arteAtualId) return;
 
-  
         let curtidas = JSON.parse(localStorage.getItem('curtidasManari')) || {};
 
         if (curtidas[arteAtualId]) {
@@ -147,7 +146,6 @@
         } else {
             curtidas[arteAtualId] = true;
         }
-
         localStorage.setItem('curtidasManari', JSON.stringify(curtidas));
         atualizarVisualCurtida();
     }
@@ -181,7 +179,6 @@
         }
     }
 
-
     function filtrarDesenhos(categoriaEscolhida) {
         const todosCards = document.querySelectorAll('.catalogo .produto');
 
@@ -195,9 +192,19 @@
             }
         });
     }
-    const tipoUsuario = localStorage.getItem('tipoUsuario');
 
-    const botaoAdicionar = document.getElementById('btnAdicionarArte');
+    function mostrarBotao() {
+    const botao = document.getElementById('submeterDesenho');
+    botao.classList.remove('oculto');
+    botao.classList.add('visivel');
+}
+
+    const tipoUsuario = localStorage.getItem('tipoUsuario');
+    if(tipoUsuario == 'artista'){
+        mostrarBotao();
+    }
+
+    //const botaoAdicionar = document.getElementById('btnAdicionarArte');
 
 </script>
 
