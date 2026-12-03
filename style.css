@@ -75,17 +75,15 @@ body::after {
 
 
 
-@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;600&display=swap');
+@import url('https://googleapis.com');
 
 
 .logo .text {
-
     font-family: 'Dancing Script', cursive; 
-    
     font-size: 3.2rem; 
     letter-spacing: 2px;
     color: #2d3436;
-    text-transform: lowercase; /
+    text-transform: lowercase;
 }
 
 

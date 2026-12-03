@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastrar Arte - Manari</title>
     <link rel="stylesheet" href="style.css">
+    <script>
+        // Bloqueia acesso se não for artista cadastrado
+        if (localStorage.getItem('tipoUsuario') !== 'artista') {
+            alert('Apenas artistas cadastrados podem publicar desenhos!');
+            window.location.href = 'index.html';
+        }
+    </script>
 </head>
 <body>
 
@@ -12,9 +19,10 @@
     <div class="header-container">
         <div class="logo">
             <span class="icon">🎨</span>
-            <span class="text style='font-family: sans-serif; font-weight: bold;">Manari</span> 
+            <span class="text">Manari</span> 
         </div>
-        <a href="Index.html" style='margin-left: auto;' class="btn-submeter">← Voltar ao Catálogo</a>
+
+        <a href="index.html" style="margin-left: auto;" class="btn-submeter">← Voltar ao Catálogo</a>
     </div>
     <div class="header-wave">
         <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
@@ -38,10 +46,11 @@
 
             <label for="materiais">Materiais Utilizados</label>
             <input type="text" id="materiais" placeholder="Ex: Lápis de cor, aquarela">
+
             <label for="categoria">Categoria da Arte</label>
             <select id="categoria" required style="padding: 12px; border: 1px solid #dcdde1; border-radius: 8px; font-family: 'Poppins', sans-serif;">
-                <option value="pintado"> Desenho Pintado</option>
-                <option value="rascunhado"> Desenho Rascunhado</option>
+                <option value="pintado">Desenho Pintado</option>
+                <option value="rascunhado">Desenho Rascunhado</option>
             </select>
 
             <button type="submit" class="btn-enviar">Publicar Arte</button>

@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title style="font-family: sans-serif; font-weight: bold;">Cadastro - Manari Arts</title>
-    
+    <title>Cadastro - Manari Arts</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,7 +14,7 @@
             <span class="icon">🎨</span>
             <span class="text">Manari</span>
         </div>
-        <a href="Index.html" class="btn-submeter" style="margin-left: auto;">Ver Catálogo</a>
+        <a href="index.html" class="btn-submeter" style="margin-left: auto;">Ver Catálogo</a>
     </div>
 </header>
 
@@ -31,17 +30,17 @@
 
             <label for="tipo">Qual o seu objetivo?</label>
             <select id="tipo" required style="padding: 12px; border: 1px solid #dcdde1; border-radius: 8px; font-family: 'Poppins', sans-serif;">
-                <option value="visitante"> Visitante (Quero apenas olhar as artes)</option>
-                <option value="artista"> Artista (Quero postar e expor meus desenhos)</option>
+                <option value="visitante">Visitante (Quero apenas olhar as artes)</option>
+                <option value="artista">Artista (Quero postar e expor meus desenhos)</option>
             </select>
 
             <label for="dataNascimento">Data de Nascimento</label>
-            <input type="date" id="dataNascimento">
+            <input type="date" id="dataNascimento" required>
 
-            <label for="cpf">  Seu CPF</label>
-            <input type="text" id="cpf" placeholder="Somente números">
+            <label for="cpf">Seu CPF</label>
+            <input type="text" id="cpf" placeholder="Somente números" required>
 
-            <label for="localizacao"> Cidade/Estado (Opcional)</label>
+            <label for="localizacao">Cidade/Estado (Opcional)</label>
             <input type="text" id="localizacao" placeholder="Ex: Salto - SP">
 
             <button type="submit" class="btn-enviar">Cadastrar e Entrar</button>
@@ -51,22 +50,8 @@
 
 <script>
 const selectTipo = document.getElementById('tipo');
-const camposArtista = document.getElementById('camposArtista');
 const inputData = document.getElementById('dataNascimento');
 const inputCpf = document.getElementById('cpf');
-
-
-selectTipo.addEventListener('change', function() {
-    if (this.value === 'artista') {
-        camposArtista.style.display = 'flex';
-        inputData.required = true;
-        inputCpf.required = true;
-    } else {
-        camposArtista.style.display = 'none';
-        inputData.required = false;
-        inputCpf.required = false;
-    }
-});
 
 document.getElementById('formCadastro').addEventListener('submit', function(e) {
     e.preventDefault();
@@ -87,25 +72,24 @@ document.getElementById('formCadastro').addEventListener('submit', function(e) {
     })
     .then(res => res.json())
     .then(resposta => {
-       if (resposta.erro) {
+        if (resposta.erro) {
             alert('Erro: ' + resposta.erro);
             return;
         }
 
+        // Salva o tipo ('artista' ou 'visitante') e o nome no navegador
         localStorage.setItem('tipoUsuario', dadosUsuario.tipo);
         localStorage.setItem('nomeUsuario', dadosUsuario.nome);
 
         if (dadosUsuario.tipo === 'artista') {
             localStorage.setItem('idArtistaLogado', resposta.idArtista);
             alert(`Bem-vindo(a), Artista ${dadosUsuario.nome}!`);
-            window.location.href = 'form.html';
-         }
-
-        else {
+            window.location.href = 'index.html';
+        } else {
+            localStorage.removeItem('idArtistaLogado');
             alert(`Bem-vindo(a), ${dadosUsuario.nome}! Aproveite o catálogo.`);
-            window.location.href = 'Index.html';
-
-          }
+            window.location.href = 'index.html';
+        }
     })
     .catch(err => console.error("Erro ao cadastrar:", err));
 });
@@ -113,4 +97,3 @@ document.getElementById('formCadastro').addEventListener('submit', function(e) {
 
 </body>
 </html>
-

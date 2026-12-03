@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MANARI ARTS</title>
-    <link href="https://googleapis.com" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,23 +12,21 @@
     <div class="header-container" style="display: flex; align-items: center; flex-wrap: wrap; gap: 15px; width: 100%;">
         <div class="logo">
             <span class="icon">🎨</span>
-            <span class="text style='font-family: sans-serif; font-weight: bold;">Manari</span> 
+            <span class="text">Manari</span> 
         </div>
 
 
-        <a href="form.html" id="submeterDesenho" style="display: none; margin-left: auto; text-decoration: none; background: #faca72; color: #2f3640; padding: 10px 18px; border-radius: 8px; font-family: sans-serif; font-weight: bold;">
+        <a href="form.html" id="submeterDesenho" class="btn-submeter" style="display: none; margin-left: auto;">
             Submeta o seu desenho!
         </a>
 
 
         <div class="filtros-categoria" style="width: 100%; display: flex; justify-content: center; gap: 12px; margin-top: 10px; position: relative; z-index: 20;">
             <button onclick="filtrarDesenhos('todos')" style="padding: 8px 18px; border: none; border-radius: 20px; background: #faca72; color: #2f3640; font-weight: bold; cursor: pointer;">Todos os desenhos</button>
-            <button onclick="filtrarDesenhos('pintado')" style="padding: 8px 18px; border: none; border-radius: 20px; background: #faca72; color: #2f3640; font-weight: bold; cursor: pointer;"> Desenhos pintados</button>
-            <button onclick="filtrarDesenhos('rascunhado')" style="padding: 8px 18px; border: none; border-radius: 20px; background: #faca72; color: #2f3640; font-weight: bold; cursor: pointer;"> Desenhos rascunhados</button>
+            <button onclick="filtrarDesenhos('pintado')" style="padding: 8px 18px; border: none; border-radius: 20px; background: #faca72; color: #2f3640; font-weight: bold; cursor: pointer;">Desenhos pintados</button>
+            <button onclick="filtrarDesenhos('rascunhado')" style="padding: 8px 18px; border: none; border-radius: 20px; background: #faca72; color: #2f3640; font-weight: bold; cursor: pointer;">Desenhos rascunhados</button>
         </div>
-
     </div>
-
 
     <div class="header-wave">
         <svg data-name="Layer 1" xmlns="http://w3.org" viewBox="0 0 1200 120" preserveAspectRatio="none">
@@ -41,7 +38,6 @@
 <main class="catalogo">
     
 </main>
-
 
 <div id="modalArte" class="modal-fundo" onclick="fecharModalFora(event)">
     <div class="modal-caixa">
@@ -57,12 +53,12 @@
             <p id="modalDescricao">Descrição detalhada da obra...</p>
             
             <div class="modal-info-extra">
-                <strong> Materiais Utilizados:</strong>
+                <strong>Materiais Utilizados:</strong>
                 <span id="modalMateriais">Lápis de cor</span>
             </div>
 
             <button id="btnCurtir" class="modal-btn-curtir" onclick="alternarCurtida()">
-                 Curtir (<span id="contadorCurtidas">0</span>)
+                Curtir (<span id="contadorCurtidas">0</span>)
             </button>
             
             <p id="mensagemCurtida" style="display: none; color: #ad2f2f; font-size: 13px; font-weight: bold; margin: 0;">
@@ -71,9 +67,6 @@
         </div>
     </div>
 </div>
-
-  
-</main>`
 
 <script>
     let arteAtualId = null;
@@ -121,7 +114,6 @@
         })
         .catch(err => console.error('Erro ao carregar artes do banco:', err));
 
-
     function abrirModal(dados) {
         arteAtualId = dados.id;
 
@@ -134,7 +126,6 @@
         atualizarVisualCurtida();
         document.getElementById('modalArte').style.display = 'flex';
     }
-
 
     function alternarCurtida() {
         if (!arteAtualId) return;
@@ -150,7 +141,6 @@
         atualizarVisualCurtida();
     }
 
-
     function atualizarVisualCurtida() {
         const curtidas = JSON.parse(localStorage.getItem('curtidasManari')) || {};
         const jaCurtiu = Boolean(curtidas[arteAtualId]);
@@ -160,11 +150,11 @@
 
         if (jaCurtiu) {
             btn.classList.add('curtido');
-            btn.innerHTML = ' Curtido (1)';
+            btn.innerHTML = 'Curtido (1)';
             msg.style.display = 'block';
         } else {
             btn.classList.remove('curtido');
-            btn.innerHTML = ' Curtir (0)';
+            btn.innerHTML = 'Curtir (0)';
             msg.style.display = 'none';
         }
     }
@@ -194,19 +184,18 @@
     }
 
     function mostrarBotao() {
-    const botao = document.getElementById('submeterDesenho');
-    botao.classList.remove('oculto');
-    botao.classList.add('visivel');
-}
-
-    const tipoUsuario = localStorage.getItem('tipoUsuario');
-    if(tipoUsuario == 'artista'){
-        mostrarBotao();
+        const botao = document.getElementById('submeterDesenho');
+        if (botao) {
+            botao.style.display = 'inline-block';
+        }
     }
 
-    //const botaoAdicionar = document.getElementById('btnAdicionarArte');
-
+    const tipoUsuario = localStorage.getItem('tipoUsuario');
+    if (tipoUsuario === 'artista') {
+        mostrarBotao();
+    }
 </script>
 
 </body>
 </html>
+

@@ -5,7 +5,7 @@ const mysql = require ('mysql2');
 const db = mysql.createConnection({
     host: 'localhost',
     user: 'root',
-    password: 'ifsp',
+    password: 'maria86752009_',
     database: 'catalogo',
     dateStrings: true,
 });
